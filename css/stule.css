@@ -1,3 +1,4 @@
+/* CSS */
 html{
     box-sizing: border-box;
 }
@@ -205,58 +206,58 @@ ul{
     width: 100%;
 }
 
-/* Исправляем опечатку в классе заголовка */
+/* PROJECTS SLIDER */
 .projects__title {
-    /* ваши стили для заголовка */
+    text-transform: uppercase;
+    font-weight: 300;
+    font-size: 42px;
+    line-height: 1.16;
+    margin-bottom: 55px;
+    padding-inline-start: 40px;
 }
 
-/* Обертка для слайдера и стрелок */
 .projects__slider-wrapper {
     position: relative;
     display: flex;
     align-items: center;
     max-width: 1600px;
     margin: 0 auto;
-    padding: 0 80px; /* Пространство для стрелок */
+    padding: 0 100px;
 }
 
-/* Контейнер слайдера */
+.projects__slider-container {
+    width: 100%;
+    overflow: hidden;
+}
+
 .projects__slider {
     padding-bottom: 50px;
-    overflow: hidden; /* Меняем на hidden */
     width: 100%;
-    position: relative;
 }
 
-/* Контейнер для слайдов Swiper */
 .swiper-wrapper {
-    align-items: stretch; /* Выравниваем карточки по высоте */
+    align-items: stretch;
 }
 
-/* Стили для слайда */
 .swiper-slide {
-    height: auto; /* Высота по содержимому */
+    height: auto;
     display: flex;
 }
 
-.projects__slider{
-    padding-bottom: 50px;
-    overflow: visible;
-}
-
-.projects__item{
+.projects__item {
     padding: 20px;
     border: 1px solid #d9d9d9;
     max-width: 550px;
     min-height: 764px;
+    width: 100%;
 }
 
-.projects__item img{
+.projects__item img {
     width: 100%;
     margin-bottom: 40px;
 }
 
-.projects__item-title{
+.projects__item-title {
     text-transform: uppercase;
     font-weight: 300;
     font-size: 28px;
@@ -264,7 +265,7 @@ ul{
     margin-bottom: 10px;
 }
 
-.projects__item-desct{
+.projects__item-desct {
     text-transform: uppercase;
     font-weight: 300;
     font-size: 18px;
@@ -272,11 +273,11 @@ ul{
     margin-bottom: 30px;
 }
 
-.projects__item-text{
+.projects__item-text {
     margin-bottom: 30px;
 }
 
-.projects__item-link{
+.projects__item-link {
     display: inline-block;
     text-transform: uppercase;
     border: 1px solid #171717;
@@ -286,37 +287,45 @@ ul{
     line-height: 1.16;
 }
 
-.projects__arrow{
+/* ARROWS - FIXED POSITION */
+.projects__arrow {
     cursor: pointer;
     position: absolute;
+    z-index: 1000;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
-.projects__arrow img{
-    width: 70px;
+.projects__arrow img {
+    width: 50px;
+    height: 50px;
 }
 
-.projects__arrow-prev{
-    bottom: 52%;
-    left: 10%;
+.projects__arrow-prev {
+    left: 0;
 }
 
-.projects__arrow-next{
-    bottom: 52%;
-    right: 10%;
+.projects__arrow-next {
+    right: 0;
 }
 
-.projects__arrow-prev{
-    transform: translateX(-75px);
+.projects__arrow:hover {
+    background: #f5f5f5;
+    transform: translateY(-50%) scale(1.05);
 }
 
-.projects__arrow-next{
-    transform: translateX(15px);
-}
-
-/* Адаптивность */
+/* Responsive */
 @media (max-width: 1200px) {
     .projects__slider-wrapper {
-        padding: 0 60px;
+        padding: 0 80px;
     }
     
     .projects__arrow {
@@ -325,38 +334,28 @@ ul{
     }
     
     .projects__arrow img {
-        width: 50px;
-        height: 50px;
+        width: 40px;
+        height: 40px;
     }
 }
 
 @media (max-width: 768px) {
     .projects__slider-wrapper {
-        padding: 0 40px;
-        flex-direction: column;
+        padding: 0 60px;
     }
     
     .projects__arrow {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
         width: 50px;
         height: 50px;
-    }
-    
-    .projects__arrow-prev {
-        left: 10px;
-        margin-right: 0;
-    }
-    
-    .projects__arrow-next {
-        right: 10px;
-        margin-left: 0;
+        position: relative;
+        top: auto;
+        transform: none;
+        margin: 20px;
     }
     
     .projects__arrow img {
-        width: 40px;
-        height: 40px;
+        width: 30px;
+        height: 30px;
     }
     
     .projects__item {
@@ -371,6 +370,12 @@ ul{
 @media (max-width: 480px) {
     .projects__slider-wrapper {
         padding: 0 20px;
+        flex-direction: column;
+    }
+    
+    .projects__arrow {
+        position: relative;
+        margin: 10px;
     }
     
     .projects__item {
@@ -392,6 +397,8 @@ ul{
         font-size: 16px;
     }
 }
+
+/* Rest of your existing CSS remains the same */
 .steps{
     padding: 60px 0 100px;
     background-color: #171717;
@@ -678,6 +685,7 @@ width: 100%;
     padding-left: 23px;
 }
 
+/* ОБЩИЕ МЕДИАЗАПРОСЫ */
 @media (max-width: 1630px){
     .footer__inner{
         gap: 50px;
